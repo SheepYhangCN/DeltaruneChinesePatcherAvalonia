@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:DeltaruneChinesePatcherAvalonia.ViewModels"
+             xmlns:controls="using:DeltaruneChinesePatcherAvalonia.Controls"
+             mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="480"
+             x:Class="DeltaruneChinesePatcherAvalonia.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid>
+        <!-- 背景：与 Godot 版一致
+             static.png(320x260) 放大 2 倍 → 640x520，位置 (0,-40) 到 (640,480)，铺满窗口（顶部 40px 裁剪）
+             anim0-4.png(320x70) 放大 2 倍 → 640x140 动画条，(0,340) 到 (640,480) 窗口底部
+             最后盖 50% 半透明黑（ColorRect modulate 0.5） -->
+        <Grid>
+            <Image x:Name="BgTop" Source="avares://DeltaruneChinesePatcherAvalonia/Assets/Background/static.png"
+                   Stretch="Fill" VerticalAlignment="Top" Height="520" Margin="0,-40,0,0"
+                   RenderOptions.BitmapInterpolationMode="None" />
+            <Image x:Name="BgBottom" Source="avares://DeltaruneChinesePatcherAvalonia/Assets/Background/animation/anim0.png"
+                   Stretch="Fill" VerticalAlignment="Bottom" Height="140"
+                   RenderOptions.BitmapInterpolationMode="None" />
+            <Border Background="#80000000" />
+        </Grid>
+
+        <!-- 左上角叹号按钮（对应 Godot BtnInfo：(1,0)-(63,60)）
+             注意：Content 不用 "  !  "（Avalonia TextBlock 测量会裁剪尾随空格导致不对称），直接 "!" 由 TextAlignment=Center 居中 -->
+        <Button x:Name="BtnInfo" Content="!" FontSize="{DynamicResource GameFontSize}"
+                HorizontalAlignment="Left" VerticalAlignment="Top"
+                Margin="1,0,0,0" MinWidth="62" Height="60" Padding="0"
+                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                ToolTip.Tip="{Binding InfoTooltip}"
+                Click="BtnInfo_Click" />
+
+        <!-- 右上角语言选择（对应 Godot ComboLanguage：OptionButton 文本左对齐，content margin 13；初始化期间禁用）
+             内容用显式 TextBlock 左对齐，避开按钮模板的 TextAlignment=Center -->
+        <Button x:Name="BtnLanguage"
+                HorizontalAlignment="Right" VerticalAlignment="Top"
+                Margin="0,0,0,0" MinWidth="212" Height="60" Padding="13,0"
+                HorizontalContentAlignment="Left" VerticalContentAlignment="Center"
+                IsEnabled="{Binding LanguageEnabled}"
+                Click="BtnLanguage_Click">
+            <TextBlock Text="{Binding LanguageDisplayName}" TextAlignment="Left" />
+        </Button>
+
+        <!-- 中间内容：宽度自适应（至少 540），内容变宽时整体保持居中；上移 16px（对应 Godot CenterContainer offset_top/bottom=-16：
+             VerticalAlignment=Center 时 Margin 上下对半分，故 top=-32 得到 -16 偏移） -->
+        <StackPanel x:Name="CenterStack" HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="540" Spacing="8" Margin="0,-32,0,0">
+            <!-- 补丁版本（Godot Label 27 号白字黑描边，默认不换行 autowrap off） -->
+            <controls:OutlinedTextBlock x:Name="TextPatchVersion" Text="{Binding PatchVersionText}"
+                                        TextAlignment="Center" FontSize="{DynamicResource GameFontSize}"
+                                        OutlineBrush="Black" OutlineThickness="1" />
+
+            <!-- 更新补丁行 -->
+            <Grid x:Name="UpdatePatchRow" IsVisible="{Binding UpdatePatchRowVisible}">
+                <Button x:Name="BtnUpdatePatch" Content="{Binding UpdatePatchButtonText}"
+                        HorizontalAlignment="Center" MinWidth="300"
+                        ToolTip.Tip="{Binding UpdatePatchTooltip}"
+                        Click="BtnUpdatePatch_Click" />
+            </Grid>
+
+            <!-- 下载进度：字号 27 + 游戏字体（对应 Godot ProgressBar theme_override_font_sizes/font_size=27） -->
+            <ProgressBar x:Name="Progress" IsVisible="{Binding ProgressVisible}"
+                         Minimum="0" Maximum="{Binding ProgressMax}" Value="{Binding ProgressValue}"
+                         Height="24" HorizontalAlignment="Stretch"
+                         FontFamily="{DynamicResource GameFont}" FontSize="{DynamicResource GameFontSize}" />
+            <TextBlock x:Name="ProgressText" Text="{Binding ProgressText}" TextAlignment="Center" FontSize="{DynamicResource GameFontSizeSmall}"
+                       IsVisible="{Binding ProgressVisible}" />
+
+            <!-- 游戏路径行（EditGamePath 与 PathValid 无间距，对应 Godot separation=0） -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+                <StackPanel Grid.Column="0" Spacing="0">
+                    <TextBox x:Name="EditGamePath" Classes="small" Text="{Binding GamePath, Mode=TwoWay}"
+                             IsEnabled="{Binding InputEnabled}"
+                             PlaceholderText="{Binding GamePathTooltip}"
+                             FontSize="{DynamicResource GameFontSizeSmall}" />
+                    <TextBlock x:Name="PathValid" Text="{Binding PathValidText}"
+                               Foreground="{Binding PathValidForeground}"
+                               FontSize="{DynamicResource GameFontSizeSmall}" />
+                </StackPanel>
+                <Button x:Name="BtnBrowse" Grid.Column="1" Content="{Binding BrowseText}"
+                        Margin="8,0,0,0" VerticalAlignment="Center"
+                        IsEnabled="{Binding InputEnabled}"
+                        Command="{Binding BrowseCommand}" />
+            </Grid>
+
+            <!-- 补丁按钮行：三个按钮整体居中，按钮随文本变宽时整行对称向两侧扩展（对应 Godot PatchButtonRow HBoxContainer 居中） -->
+            <Grid ColumnDefinitions="Auto,Auto,Auto" HorizontalAlignment="Center" ColumnSpacing="10" Margin="0,4,0,0">
+                <Button x:Name="BtnPatch" Grid.Column="0" Content="{Binding PatchText}"
+                        IsEnabled="{Binding PatchEnabled}"
+                        Command="{Binding PatchCommand}" />
+                <Button x:Name="BtnRun" Grid.Column="1" Content="{Binding RunGameText}"
+                        ToolTip.Tip="{Binding RunGameTooltip}"
+                        Click="BtnRun_Click" />
+                <Button x:Name="BtnUnpatch" Grid.Column="2" Content="{Binding UnpatchText}"
+                        IsEnabled="{Binding UnpatchEnabled}"
+                        Command="{Binding UnpatchCommand}" />
+            </Grid>
+        </StackPanel>
+
+        <!-- 底部栏：仅版本号 + 更新按钮（对应 Godot BottomContainer：左 5px、贴底、高 60；版本号左、更新按钮最右） -->
+        <Grid VerticalAlignment="Bottom" Margin="5,0,0,0" Height="60" ColumnDefinitions="Auto,*,Auto">
+            <!-- 版本号：纯文本按钮，无边框（对应 Godot StyleBoxEmpty），字号与 Godot 主题一致 -->
+            <Button x:Name="TextPatcherVersion" Grid.Column="0" Content="{Binding PatcherVersionText}"
+                    Classes="plain" FontSize="{DynamicResource GameFontSize}" Padding="4"
+                    VerticalAlignment="Center"
+                    ToolTip.Tip="{Binding AdvancedTooltip}"
+                    Click="TextPatcherVersion_Click" />
+            <!-- 更新安装器：Godot 位于底栏最右（Left + Center 弹性 + Update） -->
+            <Button x:Name="BtnUpdatePatcher" Grid.Column="2" Content="{Binding UpdatePatcherText}"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    FontSize="{DynamicResource GameFontSize}" Padding="10,4"
+                    IsVisible="{Binding UpdatePatcherVisible}"
+                    ToolTip.Tip="{Binding UpdatePatcherTooltip}"
+                    Click="BtnUpdatePatcher_Click" />
+        </Grid>
+    </Grid>
+</UserControl>

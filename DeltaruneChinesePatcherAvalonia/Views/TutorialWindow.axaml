@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:DeltaruneChinesePatcherAvalonia.Controls"
+        x:Class="DeltaruneChinesePatcherAvalonia.Views.TutorialWindow"
+        Width="720" Height="600"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#FF101318">
+    <Grid RowDefinitions="*,Auto" Margin="16">
+        <ScrollViewer Grid.Row="0">
+            <controls:OutlinedTextBlock x:Name="TutorialContent" TextWrapping="Wrap"
+                                        TextAlignment="Center" FontSize="{DynamicResource GameFontSize}"
+                                        OutlineBrush="Black" OutlineThickness="1" />
+        </ScrollViewer>
+        <!-- 对应 Godot Tutorial：VBox 中两个按钮垂直排列、各自水平居中（size_flags_horizontal=4 shrink center） -->
+        <StackPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Center" Spacing="16" Margin="0,12,0,0">
+            <Button x:Name="BtnTutorial" MinWidth="200" HorizontalAlignment="Center" Click="BtnTutorial_Click" />
+            <Button x:Name="BtnConfirm" MinWidth="200" HorizontalAlignment="Center" Click="BtnConfirm_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

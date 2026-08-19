@@ -1,0 +1,313 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="using:System"
+             xmlns:local="using:DeltaruneChinesePatcherAvalonia"
+             xmlns:svc="using:DeltaruneChinesePatcherAvalonia.Services"
+             xmlns:controls="using:DeltaruneChinesePatcherAvalonia.Controls"
+             x:Class="DeltaruneChinesePatcherAvalonia.App"
+             RequestedThemeVariant="Dark">
+    <!-- "Dark" ThemeVariant 强制深色，文字默认白色，与 Godot 版一致 -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <!-- 游戏字体：DTM 默认；日语切换为 Dot-Shinonome（对应 Theme.tres / ThemeJa.tres）
+             字号：ThemeJa.tres 比 Theme.tres 大 1（27→28，13→14，对应 Godot FontSize 规则） -->
+        <FontFamily x:Key="GameFont">avares://DeltaruneChinesePatcherAvalonia/Assets/DTM.otf#Determination Sans SimSun</FontFamily>
+        <sys:Double x:Key="GameFontSize">27</sys:Double>
+        <sys:Double x:Key="GameFontSizeSmall">13</sys:Double>
+        <svc:EmptyToVisibleConverter x:Key="EmptyToVisible" />
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- ============ Godot 版样式同步 ============ -->
+        <!-- 字体：DTM（Determination Sans SimSun），与 Theme.tres default_font 一致 -->
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style Selector="TextBlock.small">
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSizeSmall}" />
+        </Style>
+
+        <!-- OutlinedTextBlock（描边文字）显式应用游戏字体 -->
+        <Style Selector="controls|OutlinedTextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="controls|OutlinedTextBlock.small">
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSizeSmall}" />
+        </Style>
+
+        <!-- 按钮：textbox.png 九宫格 normal / textbox-select.png hover+pressed / textbox-disabled.png disabled
+             默认 Source 通过样式设置（而非模板本地值），这样 hover/pressed/disabled 的样式才能覆盖它 -->
+        <Style Selector="Button">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="#DFDFDF" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="18,8" />
+            <Setter Property="MinHeight" Value="46" />
+            <!-- 文字默认水平/垂直居中（对应 Godot Button 文本默认居中；BtnLanguage 等用显式 Left 覆盖） -->
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <controls:NineSlice x:Name="PART_Background" Slice="13" />
+                        <!-- Background 显式透明：避免 Fluent 主题给文字区域叠加 hover/disabled 背景色
+                             TextAlignment=Center：ContentPresenter 将 string 内容创建的 TextBlock 居中（对应 Godot 按钮文字居中） -->
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextAlignment="Center"
+                                          Background="Transparent"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <!-- 默认 normal 贴图（样式值，可被下方状态样式覆盖） -->
+        <Style Selector="Button /template/ controls|NineSlice#PART_Background">
+            <Setter Property="Source" Value="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox.png" />
+        </Style>
+        <Style Selector="Button:pointerover /template/ controls|NineSlice#PART_Background">
+            <Setter Property="Source" Value="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox-select.png" />
+        </Style>
+        <Style Selector="Button:pressed /template/ controls|NineSlice#PART_Background">
+            <Setter Property="Source" Value="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox-select.png" />
+        </Style>
+        <Style Selector="Button:disabled /template/ controls|NineSlice#PART_Background">
+            <Setter Property="Source" Value="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox-disabled.png" />
+        </Style>
+        <Style Selector="Button:pointerover">
+            <Setter Property="Foreground" Value="#FFFF00" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button:pressed">
+            <Setter Property="Foreground" Value="#FFFF00" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Foreground" Value="#9E9E9E" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <!-- 阻止 Fluent 主题给按钮内部 ContentPresenter 叠加 hover/disabled 背景 -->
+        <Style Selector="Button /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Button:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <!-- 纯文本按钮（无边框无背景）：对应 Godot StyleBoxEmpty，如左下角版本号 -->
+        <Style Selector="Button.plain">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="4,2" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="Button">
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Margin="{TemplateBinding Padding}" />
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.plain:pointerover">
+            <Setter Property="Foreground" Value="#FFFF00" />
+        </Style>
+
+        <!-- 输入框：textbox.png 背景（对应 Godot LineEdit styles/normal，content margin=13） -->
+        <Style Selector="TextBox">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="13,8" />
+            <Setter Property="MinHeight" Value="52" />
+            <Setter Property="PlaceholderForeground" Value="#878787" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <controls:NineSlice x:Name="PART_Background" Slice="13" />
+                        <ScrollViewer x:Name="PART_ScrollViewer"
+                                      Padding="{TemplateBinding Padding}"
+                                      HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                      VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
+                            <Grid>
+                                <!-- 占位符文字（对应 Godot LineEdit placeholder，灰色；文本为空时显示） -->
+                                <TextBlock x:Name="PART_Watermark"
+                                           Text="{TemplateBinding PlaceholderText}"
+                                           Foreground="{TemplateBinding PlaceholderForeground}"
+                                           FontFamily="{DynamicResource GameFont}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           VerticalAlignment="Center" HorizontalAlignment="Left"
+                                           IsHitTestVisible="False"
+                                           IsVisible="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource EmptyToVisible}}" />
+                                <TextPresenter x:Name="PART_TextPresenter"
+                                               Text="{TemplateBinding Text, Mode=TwoWay}"
+                                               CaretIndex="{TemplateBinding CaretIndex}"
+                                               SelectionStart="{TemplateBinding SelectionStart}"
+                                               SelectionEnd="{TemplateBinding SelectionEnd}"
+                                               TextAlignment="{TemplateBinding TextAlignment}"
+                                               TextWrapping="{TemplateBinding TextWrapping}"
+                                               LineHeight="{TemplateBinding LineHeight}"
+                                               LetterSpacing="{TemplateBinding LetterSpacing}"
+                                               SelectionBrush="{TemplateBinding SelectionBrush}"
+                                               SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                               CaretBrush="{TemplateBinding CaretBrush}"
+                                               HorizontalAlignment="Stretch"
+                                               VerticalAlignment="Center" />
+                            </Grid>
+                        </ScrollViewer>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <!-- 小号输入框（游戏路径、高级选项中的 13px 输入框） -->
+        <Style Selector="TextBox.small">
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSizeSmall}" />
+            <Setter Property="Padding" Value="13,6" />
+            <Setter Property="MinHeight" Value="36" />
+        </Style>
+        <Style Selector="TextBox /template/ controls|NineSlice#PART_Background">
+            <Setter Property="Source" Value="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox.png" />
+        </Style>
+        <Style Selector="TextBox:focus /template/ controls|NineSlice#PART_Background">
+            <!-- Godot LineEdit focus = StyleBoxEmpty，聚焦时无边框；这里保持普通框 -->
+            <Setter Property="Source" Value="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox-select.png" />
+        </Style>
+        <Style Selector="TextBox:readonly /template/ controls|NineSlice#PART_Background">
+            <Setter Property="Source" Value="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox-disabled.png" />
+        </Style>
+
+        <!-- 下拉框/组合框：textbox.png 面板背景 -->
+        <Style Selector="ComboBox">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="ComboBoxItem">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- 复选框：文字白色，字体同步 -->
+        <Style Selector="CheckBox">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="CheckBox:pointerover">
+            <Setter Property="Foreground" Value="#FFFF00" />
+        </Style>
+        <Style Selector="CheckBox:disabled">
+            <Setter Property="Foreground" Value="#9E9E9E" />
+        </Style>
+
+        <!-- Tooltip：对应 Godot TooltipPanel=textbox.png 九宫格 + TooltipLabel font_size=27
+             Godot Label 默认不自动换行（autowrap off），面板随文本宽度扩展
+             MaxWidth=Infinity 覆盖 Fluent 主题自带的 320 上限，否则长行会被夹窄裁掉 -->
+        <Style Selector="ToolTip">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="MaxWidth" Value="Infinity" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ToolTip">
+                    <Grid>
+                        <controls:NineSlice Source="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox.png"
+                                            Slice="13" />
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center"
+                                          Margin="{TemplateBinding Padding}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ToolTip TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- 下拉菜单（ContextMenu）：对应 Godot PopupMenu panel=textbox.png 九宫格、字号 27 -->
+        <Style Selector="ContextMenu">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ContextMenu">
+                    <Grid>
+                        <controls:NineSlice Source="avares://DeltaruneChinesePatcherAvalonia/Assets/textbox.png"
+                                            Slice="13" />
+                        <ScrollViewer x:Name="PART_ScrollViewer"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto">
+                            <ItemsPresenter x:Name="PART_ItemsPresenter" />
+                        </ScrollViewer>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="MenuItem">
+            <Setter Property="FontFamily" Value="{DynamicResource GameFont}" />
+            <Setter Property="FontSize" Value="{DynamicResource GameFontSize}" />
+            <Setter Property="Foreground" Value="#DFDFDF" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="16,6" />
+        </Style>
+        <Style Selector="MenuItem:pointerover">
+            <Setter Property="Foreground" Value="#FFFF00" />
+            <Setter Property="Background" Value="#335555" />
+        </Style>
+        <Style Selector="MenuItem:disabled">
+            <Setter Property="Foreground" Value="#9E9E9E" />
+        </Style>
+        <Style Selector="Separator">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Height" Value="2" />
+        </Style>
+
+        <!-- 滚动条等继承 Fluent 深色主题即可 -->
+
+        <!-- 进度条 -->
+        <Style Selector="ProgressBar">
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Window">
+            <Setter Property="Background" Value="#FF101318" />
+        </Style>
+    </Application.Styles>
+</Application>

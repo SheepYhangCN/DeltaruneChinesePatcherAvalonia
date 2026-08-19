@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:DeltaruneChinesePatcherAvalonia.Controls"
+        x:Class="DeltaruneChinesePatcherAvalonia.Views.Popup1225Window"
+        Width="480" Height="260"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#FF101318">
+    <controls:OutlinedTextBlock x:Name="ContentText"
+                                TextAlignment="Center" TextWrapping="Wrap"
+                                OutlineBrush="Black" OutlineThickness="1"
+                                VerticalAlignment="Center" Margin="16" />
+</Window>

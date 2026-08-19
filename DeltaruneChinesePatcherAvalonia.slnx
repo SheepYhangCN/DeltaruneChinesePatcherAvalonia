@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="DeltaruneChinesePatcherAvalonia.Android/DeltaruneChinesePatcherAvalonia.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="DeltaruneChinesePatcherAvalonia.Browser/DeltaruneChinesePatcherAvalonia.Browser.csproj" />
+  <Project Path="DeltaruneChinesePatcherAvalonia.Desktop/DeltaruneChinesePatcherAvalonia.Desktop.csproj" />
+  <Project Path="DeltaruneChinesePatcherAvalonia.iOS/DeltaruneChinesePatcherAvalonia.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="DeltaruneChinesePatcherAvalonia/DeltaruneChinesePatcherAvalonia.csproj" />
+</Solution>

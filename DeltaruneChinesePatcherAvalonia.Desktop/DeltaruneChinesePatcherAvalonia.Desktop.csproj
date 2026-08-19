@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!--If you are willing to use platform-specific APIs, use conditional compilation.
+    See https://docs.avaloniaui.net/docs/guides/platforms/platform-specific-code/dotnet for more details.-->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DeltaruneChinesePatcherAvalonia\DeltaruneChinesePatcherAvalonia.csproj" />
+  </ItemGroup>
+
+  <!-- 将项目内的 externals（7z / xdelta3）复制到输出目录 -->
+  <Target Name="CopyExternals" AfterTargets="Build">
+    <ItemGroup>
+      <ExternalsFiles Include="externals\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ExternalsFiles)"
+          DestinationFiles="@(ExternalsFiles->'$(OutDir)externals\%(RecursiveDir)%(Filename)%(Extension)')"
+          Condition="Exists('externals')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

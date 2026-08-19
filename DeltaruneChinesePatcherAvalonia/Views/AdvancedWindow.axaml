@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DeltaruneChinesePatcherAvalonia.ViewModels"
+        xmlns:controls="using:DeltaruneChinesePatcherAvalonia.Controls"
+        x:Class="DeltaruneChinesePatcherAvalonia.Views.AdvancedWindow"
+        x:DataType="vm:AdvancedViewModel"
+        Width="720" Height="700"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="{Binding Title}"
+        Background="#FF101318">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,16" Spacing="10" x:Name="RootPanel">
+            <!-- 触发路径检测 -->
+            <Button x:Name="BtnTriggerPath"
+                    Content="{Binding TriggerPathText}"
+                    Command="{Binding TriggerPathDetectCommand}" />
+
+            <!-- 复选框组 -->
+            <CheckBox x:Name="ChkBypassHash" Content="{Binding BypassHashText}" IsChecked="{Binding BypassHash}" />
+            <CheckBox x:Name="ChkBypassTooLong" Content="{Binding BypassTooLongText}" IsChecked="{Binding BypassTooLong}" />
+            <CheckBox x:Name="ChkBypassSamePath" Content="{Binding BypassSamePathText}" IsChecked="{Binding BypassSamePath}" />
+            <CheckBox x:Name="ChkUseInstalledXDelta" Content="{Binding UseInstalledXDeltaText}" IsChecked="{Binding UseInstalledXDelta}" />
+            <CheckBox x:Name="ChkUseInstalled7Zip" Content="{Binding UseInstalled7ZipText}" IsChecked="{Binding UseInstalled7Zip}" />
+            <CheckBox x:Name="ChkBypassRestore" Content="{Binding BypassRestoreText}" IsChecked="{Binding BypassRestoreWhenFailed}" />
+
+            <!-- 强制补丁类型 -->
+            <Grid ColumnDefinitions="Auto,*">
+                <controls:OutlinedTextBlock Grid.Column="0" Text="{Binding ForcePatchTypeText}"
+                                            OutlineBrush="Black" OutlineThickness="1"
+                                            VerticalAlignment="Center" />
+                <Button x:Name="BtnForcePatch" Grid.Column="1" Margin="12,0,0,0"
+                        Content="{Binding ForcePatchDisplayName}"
+                        MinWidth="200"
+                        Click="BtnForcePatch_Click" />
+            </Grid>
+
+            <!-- XDelta 路径覆盖（Godot LineEdit 固定 512 宽） -->
+            <controls:OutlinedTextBlock Text="{Binding XDeltaPathText}"
+                                        OutlineBrush="Black" OutlineThickness="1" />
+            <TextBox Text="{Binding XDeltaOverride}" PlaceholderText="{Binding EmptyToDisableText}" MinWidth="512" FontSize="{DynamicResource GameFontSize}" />
+
+            <!-- 7-Zip 路径覆盖（Godot LineEdit 固定 512 宽） -->
+            <controls:OutlinedTextBlock Text="{Binding SevenZipPathText}"
+                                        OutlineBrush="Black" OutlineThickness="1" />
+            <TextBox Text="{Binding SevenZipOverride}" PlaceholderText="{Binding EmptyToDisableText}" MinWidth="512" FontSize="{DynamicResource GameFontSize}" />
+
+            <!-- 覆盖当前系统（Godot LineEdit 固定 128 宽） -->
+            <Grid ColumnDefinitions="Auto,*">
+                <controls:OutlinedTextBlock Grid.Column="0" Text="{Binding OverrideOSText}"
+                                            OutlineBrush="Black" OutlineThickness="1"
+                                            VerticalAlignment="Center" />
+                <TextBox Grid.Column="1" Margin="12,0,0,0" Text="{Binding OverrideOS}"
+                         PlaceholderText="{Binding RuntimeOsPlaceholder}" MinWidth="128" FontSize="{DynamicResource GameFontSize}" />
+            </Grid>
+
+            <!-- 覆盖窗口缩放（对应 Godot OverrideScale SpinBox） -->
+            <Grid ColumnDefinitions="Auto,*">
+                <controls:OutlinedTextBlock Grid.Column="0" Text="{Binding OverrideScaleText}"
+                                            OutlineBrush="Black" OutlineThickness="1"
+                                            VerticalAlignment="Center" />
+                <NumericUpDown Grid.Column="1" Margin="12,0,0,0" Minimum="1" Maximum="100"
+                               Increment="1" Value="{Binding OverrideScaleValue}" />
+            </Grid>
+
+            <!-- Github API 源（Godot LineEdit 固定 512 宽） -->
+            <controls:OutlinedTextBlock Text="{Binding GithubApiSourceText}"
+                                        OutlineBrush="Black" OutlineThickness="1" />
+            <TextBox Text="{Binding GitHubApiSource}" PlaceholderText="https://api.github.com" MinWidth="512" FontSize="{DynamicResource GameFontSize}" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

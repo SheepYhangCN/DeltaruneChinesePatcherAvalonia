@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DeltaruneChinesePatcherAvalonia.Views.LogWindow"
+        Width="960" Height="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#FF101318">
+    <!-- 对应 Godot Log 窗口：ScrollContainer 锚定全窗口，日志 Label 占满（无复制按钮） -->
+    <TextBox x:Name="LogContent"
+             IsReadOnly="True" TextWrapping="Wrap"
+             FontSize="{DynamicResource GameFontSizeSmall}"
+             ScrollViewer.VerticalScrollBarVisibility="Auto"
+             ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+</Window>
