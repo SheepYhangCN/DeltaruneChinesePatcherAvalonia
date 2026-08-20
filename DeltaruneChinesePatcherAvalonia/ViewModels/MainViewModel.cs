@@ -586,7 +586,7 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     public void Info()
     {
-        OpenUrl("https://github.com/gm3dr/DeltaruneChinesePatcher");
+        OpenUrl("https://github.com/SheepYhangCN/DeltaruneChinesePatcherAvalonia");
     }
 
     /// <summary>运行游戏菜单选择：1=完整版Steam 2=Demo Steam 3=免Steam。</summary>

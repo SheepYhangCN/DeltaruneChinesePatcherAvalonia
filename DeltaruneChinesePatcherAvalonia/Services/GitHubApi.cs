@@ -48,7 +48,7 @@ public static class GitHubApi
     {
         try
         {
-            var json = await GetJsonAsync(ApiBase + "/repos/gm3dr/DeltaruneChinesePatcher/contributors");
+            var json = await GetJsonAsync(ApiBase + "/repos/SheepYhangCN/DeltaruneChinesePatcherAvalonia/contributors");
             if (json == null || json.Value.ValueKind != JsonValueKind.Array) return "";
             var names = json.Value.EnumerateArray()
                 .Select(a => a.TryGetProperty("login", out var l) ? l.GetString() ?? "" : "")
@@ -71,7 +71,7 @@ public static class GitHubApi
     /// <summary>获取安装器（DeltaruneChinesePatcher）最新 Release。</summary>
     public static async Task<JsonElement?> GetPatcherLatestAsync()
     {
-        return await GetJsonAsync(ApiBase + "/repos/gm3dr/DeltaruneChinesePatcher/releases/latest");
+        return await GetJsonAsync(ApiBase + "/repos/SheepYhangCN/DeltaruneChinesePatcherAvalonia/releases/latest");
     }
 
     /// <summary>
