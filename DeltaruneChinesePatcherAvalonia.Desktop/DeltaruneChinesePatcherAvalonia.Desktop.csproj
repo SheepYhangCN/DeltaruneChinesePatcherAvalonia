@@ -5,6 +5,7 @@
     See https://docs.avaloniaui.net/docs/guides/platforms/platform-specific-code/dotnet for more details.-->
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <PublishAOT>true</PublishAOT>
     <!-- Release 模式不生成 PDB -->
     <DebugType Condition="'$(Configuration)' == 'Release'">None</DebugType>
     <IncludeSymbols Condition="'$(Configuration)' == 'Release'">false</IncludeSymbols>
