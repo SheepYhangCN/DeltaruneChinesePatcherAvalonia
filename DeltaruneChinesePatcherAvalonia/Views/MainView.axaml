@@ -58,17 +58,17 @@
             <Grid x:Name="UpdatePatchRow" IsVisible="{Binding UpdatePatchRowVisible}">
                 <Button x:Name="BtnUpdatePatch" Content="{Binding UpdatePatchButtonText}"
                         HorizontalAlignment="Center" MinWidth="300"
+                        IsEnabled="{Binding UpdatePatchEnabled}"
                         ToolTip.Tip="{Binding UpdatePatchTooltip}"
                         Click="BtnUpdatePatch_Click" />
             </Grid>
 
-            <!-- 下载进度：字号 27 + 游戏字体（对应 Godot ProgressBar theme_override_font_sizes/font_size=27） -->
+            <!-- 下载进度条（字号 27 + 游戏字体，对应 Godot ProgressBar theme_override_font_sizes/font_size=27）
+                 进度百分比直接显示在「更新补丁」按钮文本上，无需额外 ProgressText（消除空隙） -->
             <ProgressBar x:Name="Progress" IsVisible="{Binding ProgressVisible}"
                          Minimum="0" Maximum="{Binding ProgressMax}" Value="{Binding ProgressValue}"
                          Height="24" HorizontalAlignment="Stretch"
                          FontFamily="{DynamicResource GameFont}" FontSize="{DynamicResource GameFontSize}" />
-            <TextBlock x:Name="ProgressText" Text="{Binding ProgressText}" TextAlignment="Center" FontSize="{DynamicResource GameFontSizeSmall}"
-                       IsVisible="{Binding ProgressVisible}" />
 
             <!-- 游戏路径行（EditGamePath 与 PathValid 无间距，对应 Godot separation=0） -->
             <Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">

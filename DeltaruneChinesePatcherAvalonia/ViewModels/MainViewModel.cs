@@ -125,6 +125,10 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     public partial string UpdatePatchButtonText { get; set; } = "";
 
+    /// <summary>更新补丁按钮是否可用（下载中禁用，对应 Godot nodeBtnUpdatePatch.Disabled）。</summary>
+    [ObservableProperty]
+    public partial bool UpdatePatchEnabled { get; set; } = true;
+
     bool _inited = false;
     bool _initStarted = false;
     bool _firstRun = true;
@@ -406,7 +410,9 @@ public partial class MainViewModel : ViewModelBase
             }
 
             _inited = true;
-            LanguageEnabled = true; // 初始化完成恢复语言按钮
+            LanguageEnabled = true;
+            UpdatePatchEnabled = true;
+            UpdatePatchButtonText = UpdatePatchText; // 初始化完成后重置下载按钮文本（对应 Godot _Ready 重置）
         }
         catch (Exception exc)
         {
@@ -660,7 +666,7 @@ public partial class MainViewModel : ViewModelBase
     {
         if (_patchReleases == null) return;
         _downloading = true;
-        UpdatePatchRowVisible = false;
+        UpdatePatchEnabled = false; // 下载中禁用按钮（对应 Godot nodeBtnUpdatePatch.Disabled = true）
         ProgressVisible = true;
         ProgressValue = 0;
         ProgressMax = 1;
@@ -685,6 +691,7 @@ public partial class MainViewModel : ViewModelBase
         if (!success)
         {
             _downloading = false;
+            UpdatePatchEnabled = true; // 失败后恢复按钮
             TaskbarProgress.SetProgressState(TaskbarProgressState.Error);
             UpdatePatchButtonText = LocalizationManager.Translate("locDownloadFailed") + "HTTP";
             RequestShowPopup?.Invoke(new PopupRequest
