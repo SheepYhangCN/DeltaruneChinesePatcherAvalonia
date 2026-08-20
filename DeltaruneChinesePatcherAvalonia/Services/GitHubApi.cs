@@ -18,7 +18,7 @@ public static class GitHubApi
 
     public static string ApiBase { get; set; } = "https://api.github.com";
 
-    public static string PatcherVersion { get; set; } = "2.5.4";
+    public static string PatcherVersion { get; set; } = "1.0.0";
 
     static HttpClient CreateClient()
     {
