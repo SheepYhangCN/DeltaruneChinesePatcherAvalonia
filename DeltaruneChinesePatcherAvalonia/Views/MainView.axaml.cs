@@ -101,6 +101,17 @@ public partial class MainView : UserControl
             res["GameFontSize"] = (double)WindowScale.FontSize(27);
             res["GameFontSizeSmall"] = (double)WindowScale.FontSize(13);
         }
+        // 缩放变化时同步更新背景图尺寸
+        UpdateBackgroundScale();
+    }
+
+    /// <summary>背景图尺寸随窗口缩放动态调整（对应 Godot Background scale(2,2)）。</summary>
+    void UpdateBackgroundScale()
+    {
+        var s = WindowScale.Scale;
+        BgTop.Height = 520 * s;
+        BgTop.Margin = new Thickness(0, -40 * s, 0, 0);
+        BgBottom.Height = 140 * s;
     }
 
     // ---------- 拖拽 ----------
