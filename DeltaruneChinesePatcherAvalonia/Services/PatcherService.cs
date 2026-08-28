@@ -93,6 +93,7 @@ public class PatcherService
     /// <summary>校验 DELTARUNE 路径。patching=true 时失败会直接触发补丁失败结果。</summary>
     public PathCheckResult PathCheck(string path, bool patching = false)
     {
+        path = PathTrim(path);
         // file check
         if (File.Exists(path))
         {
@@ -529,6 +530,10 @@ public class PatcherService
         else if (logtext.Contains("insufficient disk space") || logtext.Contains("磁盘空间不足") || logtext.Contains("磁碟空間不足"))
         {
             FinishFailure("locPatchFailedDiskSpace", usedTime, (640, 180));
+        }
+        else if (logtext.Contains("Can't open as archive: 1") || logtext.Contains("Cannot open the file as archive"))
+        {
+            FinishFailure("locPatchFailedCorrupted", usedTime, (640, 180));
         }
         else if (logtext.Replace("\r", "").Replace("\n", "").Replace(" ", "") == "Extracting...")
         {
