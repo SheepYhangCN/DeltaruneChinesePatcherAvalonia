@@ -383,7 +383,7 @@ public class PatcherService
             }
             else
             {
-                FinishFailure("locPatchFailed", (DateTime.Now - startTime).TotalSeconds.ToString());
+                Ending();
             }
             return;
         }
@@ -552,6 +552,7 @@ public class PatcherService
             FinishFailure("locPatchFailedDenied", usedTime, (640, 360));
         }
         else if (!logtext.Contains("xdelta3: finished") || !logtext.Contains("Everything is Ok") ||
+                 !logtext.Contains("it already matches the target of this patch") ||
                  (logtext.ToLower().Contains("error") && !logtext.Contains("wrong ELF class: ELFCLASS")))
         {
             FinishFailure("locPatchFailed", usedTime);
